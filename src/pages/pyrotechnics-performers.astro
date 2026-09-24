@@ -2,8 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 const title = "Pyrotechnics Performers | Flux Entertainment";
 const description = "Australia's only firework-dance performers at this scale, independently licensed nationwide. Solo to full ensemble shows, custom-built for stadiums, TV, and major events.";
+const ogImage = "/images/pyro-performers-gold-coast-firework-costume.jpg";
 ---
-<Layout title={title} description={description}>
+<Layout title={title} description={description} image={ogImage}>
   <Fragment slot="page-style">
 <style is:global>
   .svc-hero{
@@ -47,7 +48,18 @@ const description = "Australia's only firework-dance performers at this scale, i
   .sfx-callout p{color:var(--ash); max-width:560px; font-size:0.98rem;}
   .sfx-callout p strong{color:var(--bone);}
 
+  .story-photo-bg{
+    background:
+      linear-gradient(100deg, rgba(10,9,8,0.95) 0%, rgba(10,9,8,0.84) 45%, rgba(10,9,8,0.62) 100%),
+      url("/images/pyro-performers-gold-coast-firework-costume.jpg");
+    background-size:cover; background-position:center; background-repeat:no-repeat;
+  }
+  .gallery-grid .svc-photo img{object-position:center 35%;}
+  .pyro-reel{margin-top:70px; position:relative; z-index:2;}
+  .pyro-reel h2{font-size:clamp(2rem, 4.5vw, 3.4rem); color:var(--bone); margin:18px 0 32px;}
+
   @media (max-width:860px){
+    .pyro-reel{margin-top:50px;}
     .options-grid{grid-template-columns:1fr;}
     .photo-row{grid-template-columns:1fr 1fr;}
     .about-grid{grid-template-columns:1fr;}
@@ -58,7 +70,7 @@ const description = "Australia's only firework-dance performers at this scale, i
 
   <!-- SERVICE HERO -->
   <section class="svc-hero">
-    <video class="svc-hero-video" autoplay muted loop playsinline aria-label="Flux Entertainment pyrotechnics performers dancing with fireworks">
+    <video class="svc-hero-video" autoplay muted loop playsinline aria-label="Pyro performers Gold Coast and Australia wide: Flux Entertainment firework-dance show">
       <source src="https://videos.fluxentertainment.com.au/dragonloop-hero.mp4" type="video/mp4">
     </video>
     <div class="svc-hero-overlay"></div>
@@ -75,7 +87,7 @@ const description = "Australia's only firework-dance performers at this scale, i
   </section>
 
   <!-- STORY -->
-  <section class="about" style="padding-top:70px;">
+  <section class="about story-photo-bg" style="padding-top:70px;">
     <div class="mark-bg" style="top:10%; left:-350px; opacity:0.25;"></div>
     <div class="wrap about-grid">
       <div class="about-copy">
@@ -85,7 +97,7 @@ const description = "Australia's only firework-dance performers at this scale, i
         <a href="/contact" class="btn-ghost" style="display:inline-block; margin-top:10px;">Enquire About This Show</a>
       </div>
       <div class="svc-photo" style="overflow:hidden;">
-        <video autoplay muted loop playsinline aria-label="Flux Entertainment pyrotechnics performance close-up" style="width:100%; height:100%; object-fit:cover;">
+        <video autoplay muted loop playsinline aria-label="Pyro performers Gold Coast: Flux Entertainment handheld pyrotechnics performance close-up" style="width:100%; height:100%; object-fit:cover;">
           <source src="https://videos.fluxentertainment.com.au/pyro-hero-original.mp4" type="video/mp4">
         </video>
       </div>
@@ -117,19 +129,37 @@ const description = "Australia's only firework-dance performers at this scale, i
   <!-- PHOTO ROW -->
   <section class="services" style="padding-top:70px; padding-bottom:70px;">
     <div class="wrap">
-      <div class="photo-row" style="margin-bottom:20px;">
-        <div class="svc-photo" style="overflow:hidden;"><img src="/images/73892fc131e8968f.jpg" alt="Flux Entertainment pyrotechnics performer with handheld fireworks" style="width:100%; height:100%; object-fit:cover;"></div>
-        <div class="svc-photo" style="overflow:hidden;"><img src="/images/971da3c7eff3a3dc.jpg" alt="Flux Entertainment performer with pyrotechnic wings" style="width:100%; height:100%; object-fit:cover;"></div>
-        <div class="svc-photo" style="overflow:hidden;"><img src="/images/83eeddad6793dabb.jpg" alt="Flux Entertainment pyrotechnics performer at a V8 Supercars event" style="width:100%; height:100%; object-fit:cover;"></div>
-      </div>
-      <div class="photo-row">
-        <div class="svc-photo" style="overflow:hidden;"><img src="/images/9596cbfbe0e3c18c.jpg" alt="Flux Entertainment firework-dance performer on stage" style="width:100%; height:100%; object-fit:cover;"></div>
-        <div class="svc-photo" style="overflow:hidden;"><img src="/images/a4cd1becfdb8413d.jpg" alt="Flux Entertainment fire and pyrotechnics performer" style="width:100%; height:100%; object-fit:cover;"></div>
-        <div class="svc-photo" style="overflow:hidden;"><img src="/images/46e12eaf360e6610.jpg" alt="Flux Entertainment duo pyrotechnics performance at a corporate event" style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="photo-row gallery-grid" style="margin-bottom:0;">
+        <div class="svc-photo" style="overflow:hidden;"><picture><source srcset="/images/pyro-performers-gold-coast-firework-dance-duo.webp" type="image/webp"><img src="/images/pyro-performers-gold-coast-firework-dance-duo.jpg" alt="Pyro performers Gold Coast: Flux firework-dance duo in masks surrounded by sparks" loading="lazy" decoding="async" width="1440" height="960"></picture></div>
+        <div class="svc-photo" style="overflow:hidden;"><img src="/images/73892fc131e8968f.jpg" alt="Pyro performers Gold Coast: Flux performer with handheld fireworks" loading="lazy" decoding="async" width="1080" height="1080"></div>
+        <div class="svc-photo" style="overflow:hidden;"><picture><source srcset="/images/pyro-performers-gold-coast-firework-costume.webp" type="image/webp"><img src="/images/pyro-performers-gold-coast-firework-costume.jpg" alt="Pyro performer Gold Coast kneeling in a pyrotechnic costume with ground fireworks" loading="lazy" decoding="async" width="1440" height="960"></picture></div>
+        <div class="svc-photo" style="overflow:hidden;"><img src="/images/971da3c7eff3a3dc.jpg" alt="Gold Coast pyro performer with pyrotechnic firework wings" loading="lazy" decoding="async" width="1440" height="1800"></div>
+        <div class="svc-photo" style="overflow:hidden;"><picture><source srcset="/images/pyro-performers-gold-coast-pyrotechnic-star-prop.webp" type="image/webp"><img src="/images/pyro-performers-gold-coast-pyrotechnic-star-prop.jpg" alt="Gold Coast pyro performer spinning a multi-point pyrotechnic star prop" loading="lazy" decoding="async" width="1440" height="1800"></picture></div>
+        <div class="svc-photo" style="overflow:hidden;"><img src="/images/83eeddad6793dabb.jpg" alt="Pyro performers Gold Coast and Australia wide at a V8 Supercars event" loading="lazy" decoding="async" width="1080" height="721"></div>
+        <div class="svc-photo" style="overflow:hidden;"><picture><source srcset="/images/pyro-performers-gold-coast-firework-staff.webp" type="image/webp"><img src="/images/pyro-performers-gold-coast-firework-staff.jpg" alt="Pyro performers Gold Coast: firework staff performance on stage" loading="lazy" decoding="async" width="1440" height="959"></picture></div>
+        <div class="svc-photo" style="overflow:hidden;"><img src="/images/9596cbfbe0e3c18c.jpg" alt="Pyro performer Gold Coast: firework-dance performance on stage" loading="lazy" decoding="async" width="1440" height="1920"></div>
+        <div class="svc-photo" style="overflow:hidden;"><picture><source srcset="/images/pyro-performers-gold-coast-stage-production.webp" type="image/webp"><img src="/images/pyro-performers-gold-coast-stage-production.jpg" alt="Gold Coast pyro performers in a theatrical stage production with spark effects" loading="lazy" decoding="async" width="1440" height="960"></picture></div>
+        <div class="svc-photo" style="overflow:hidden;"><img src="/images/a4cd1becfdb8413d.jpg" alt="Gold Coast fire and pyro performer with handheld pyrotechnics" loading="lazy" decoding="async" width="1440" height="959"></div>
+        <div class="svc-photo" style="overflow:hidden;"><picture><source srcset="/images/pyro-performers-sydney-motorsport-park.webp" type="image/webp"><img src="/images/pyro-performers-sydney-motorsport-park.jpg" alt="Flux pyro performers, Gold Coast and Australia wide, at Sydney Motorsport Park" loading="lazy" decoding="async" width="1080" height="720"></picture></div>
+        <div class="svc-photo" style="overflow:hidden;"><img src="/images/46e12eaf360e6610.jpg" alt="Pyro performers Gold Coast: duo pyrotechnics performance at a corporate event" loading="lazy" decoding="async" width="1440" height="960"></div>
       </div>
 
       <div class="highlight-block">
         <p>Flux's firework-dance acts are widely recognised as the most high-impact performance offerings in the country, delivering unmatched energy and spectacle. We have produced some of the largest pyrotechnic performances in Australia for leading clients across live sport entertainment, live television, and major corporate and private events. With an exceptional safety record and rigorous attention to detail, our team manages all compliance and licensing requirements, allowing us to perform seamlessly in every state of Australia.</p>
+      </div>
+
+      <div class="pyro-reel">
+        <span class="mono eyebrow">Show Reel</span>
+        <h2>The Most Reputable In The Industry</h2>
+        <div class="reel-box">
+          <video autoplay muted loop playsinline preload="metadata" poster="/images/1e0eb1fafb54c4db.jpg" aria-label="Pyro performers Gold Coast and Australia wide: Flux Entertainment full show reel">
+            <source src="https://videos.fluxentertainment.com.au/showreel.mp4" type="video/mp4">
+          </video>
+          <button class="reel-sound" type="button" aria-label="Toggle show reel sound">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <span>Tap for sound</span>
+          </button>
+        </div>
       </div>
 
       <div class="sfx-callout">

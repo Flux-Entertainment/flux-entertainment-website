@@ -2,8 +2,40 @@
 export interface Props {
   title: string;
   description: string;
+  image?: string;
 }
-const { title, description } = Astro.props;
+const { title, description, image = '/images/pyro-performers-gold-coast-firework-dance-duo.jpg' } = Astro.props;
+const siteUrl = 'https://www.fluxentertainment.com.au';
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = new URL(image, siteUrl).href;
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'EntertainmentBusiness',
+  '@id': siteUrl + '/#organization',
+  name: 'Flux Entertainment',
+  legalName: 'Flux Productions Australia Pty Ltd',
+  url: siteUrl + '/',
+  logo: siteUrl + '/images/0dd428d998516428.png',
+  image: ogImage,
+  description: "Australia's leading fire and pyrotechnics performance company: pyro performers, fire shows, angle grinding, LED shows, whip cracking and customised productions, Australia wide.",
+  telephone: '+61473458788',
+  email: 'info@fluxentertainment.com.au',
+  foundingDate: '2020',
+  address: { '@type': 'PostalAddress', addressRegion: 'QLD', addressCountry: 'AU' },
+  areaServed: [
+    { '@type': 'City', name: 'Gold Coast' },
+    { '@type': 'City', name: 'Brisbane' },
+    { '@type': 'City', name: 'Sunshine Coast' },
+    { '@type': 'State', name: 'Queensland' },
+    { '@type': 'Country', name: 'Australia' }
+  ],
+  sameAs: [
+    'https://www.instagram.com/flux_entertainment',
+    'https://www.facebook.com/fluxentertainment.pyrotechnics/',
+    'https://www.youtube.com/channel/UCt079qpp2QLodEhTrJIeBGg',
+    'https://www.fluxsfx.com.au'
+  ]
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -12,7 +44,21 @@ const { title, description } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={new URL(Astro.url.pathname, 'https://www.fluxentertainment.com.au').href} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#0A0908" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_AU" />
+  <meta property="og:site_name" content="Flux Entertainment" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -96,6 +142,8 @@ const { title, description } = Astro.props;
     background:linear-gradient(120deg, var(--flame), var(--flame-dim));
   }
   .nav-toggle{display:none;}
+  .mobile-only{display:none;}
+  .dropdown-menu a.dropdown-external{color:var(--gold); border-top:1px solid #2A231F;}
 
   .has-dropdown{position:relative;}
   .dropdown-trigger{display:flex; align-items:center; gap:6px; cursor:pointer;}
@@ -455,6 +503,7 @@ const { title, description } = Astro.props;
       padding:0 40px; transition:right 0.3s ease; gap:26px;
     }
     nav.open{right:0;}
+    nav .mobile-only{display:block;}
     .nav-toggle{display:block; z-index:60; background:none; border:none; color:var(--bone); font-size:1.6rem;}
     .nav-backdrop{
       position:fixed; inset:0; z-index:55;
@@ -470,6 +519,27 @@ const { title, description } = Astro.props;
     .service-desc{display:none;}
     section{padding:80px 0;}
   }
+  /* ---------- SERVICE PAGE GALLERIES (even rows on every screen size) ---------- */
+  .photo-row .svc-photo img{width:100%; height:100%; object-fit:cover;}
+  @media (max-width:860px){
+    .photo-row{grid-template-columns:1fr 1fr !important; gap:10px !important;}
+    /* odd number of photos: stack them one per row instead of leaving a gap */
+    .photo-row:has(> .svc-photo:last-child:nth-child(odd)){grid-template-columns:1fr !important; gap:14px !important;}
+  }
+
+  /* ---------- AUTOPLAY SHOWREEL ---------- */
+  .reel-box{position:relative; width:100%; aspect-ratio:16/9; background:#000; border:1px solid #2A231F; overflow:hidden;}
+  .reel-box video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .reel-sound{
+    position:absolute; right:18px; bottom:18px; z-index:3;
+    display:flex; align-items:center; gap:10px;
+    background:rgba(10,9,8,0.72); color:var(--bone); border:1px solid rgba(244,237,228,0.25);
+    padding:10px 16px; cursor:pointer;
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase;
+  }
+  .reel-sound:hover{border-color:var(--gold); color:var(--gold);}
+  .reel-sound svg{width:16px; height:16px;}
+
   /* scroll-reveal */
   .reveal{opacity:0; transform:translateY(28px); transition:opacity 0.8s ease, transform 0.8s ease;}
   .reveal.revealed{opacity:1; transform:translateY(0);}
@@ -482,10 +552,11 @@ const { title, description } = Astro.props;
 <body>
 <header id="site-header">
   <div class="wrap">
-    <a href="#top"><img class="logo-mark" src="/images/0dd428d998516428.png" alt="Flux Entertainment"></a>
+    <a href="/" aria-label="Flux Entertainment home"><img class="logo-mark" src="/images/0dd428d998516428.png" alt="Flux Entertainment logo"></a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
     <div class="nav-backdrop" id="navBackdrop"></div>
     <nav id="siteNav">
+      <a href="/" class="mobile-only">Home</a>
       <div class="has-dropdown" id="entDropdown">
         <span class="dropdown-trigger">
           <a href="/#services">Entertainment</a>
@@ -498,6 +569,7 @@ const { title, description } = Astro.props;
           <a href="/led-pixel-shows">LED / Pixel Shows</a>
           <a href="/whip-cracking">Whip Cracking</a>
           <a href="/customised-productions">Customised Productions</a>
+          <a href="https://www.fluxsfx.com.au" target="_blank" rel="noopener" class="dropdown-external">Fireworks &amp; Special Effects</a>
         </div>
       </div>
       <a href="/about">About</a>
@@ -610,6 +682,29 @@ const { title, description } = Astro.props;
   }
 </script>
 
+<script is:inline>
+  // Autoplaying show reels: start muted when scrolled into view (browsers only allow muted autoplay), pause when off-screen, tap button for sound.
+  (function(){
+    document.querySelectorAll('.reel-box').forEach(function(box){
+      var video = box.querySelector('video');
+      var btn = box.querySelector('.reel-sound');
+      if (!video) return;
+      video.muted = true;
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting) { video.play().catch(function(){}); }
+          else { video.pause(); }
+        });
+      }, { threshold: 0.25 });
+      io.observe(box);
+      if (btn) btn.addEventListener('click', function(){
+        video.muted = !video.muted;
+        if (!video.muted) video.play().catch(function(){});
+        btn.querySelector('span').textContent = video.muted ? 'Tap for sound' : 'Mute';
+      });
+    });
+  })();
+</script>
 <script is:inline src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
 <script is:inline>
   // Smooth scroll (skipped entirely if the visitor prefers reduced motion)

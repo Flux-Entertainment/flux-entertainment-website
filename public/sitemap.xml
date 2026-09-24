@@ -1,12 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.fluxentertainment.com.au/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://www.fluxentertainment.com.au/</loc><lastmod>2026-09-25</lastmod>
+    <image:image><image:loc>https://www.fluxentertainment.com.au/images/fire-staff-performer-flux-entertainment.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.fluxentertainment.com.au/images/pyro-performers-gold-coast-firework-dance-duo.jpg</image:loc></image:image>
+  </url>
   <url><loc>https://www.fluxentertainment.com.au/about</loc></url>
   <url><loc>https://www.fluxentertainment.com.au/contact</loc></url>
-  <url><loc>https://www.fluxentertainment.com.au/pyrotechnics-performers</loc></url>
-  <url><loc>https://www.fluxentertainment.com.au/fire-shows-acts</loc></url>
-  <url><loc>https://www.fluxentertainment.com.au/angle-grinding-performers</loc></url>
-  <url><loc>https://www.fluxentertainment.com.au/led-pixel-shows</loc></url>
+  <url><loc>https://www.fluxentertainment.com.au/pyrotechnics-performers</loc><lastmod>2026-09-25</lastmod>
+    <image:image><image:loc>https://www.fluxentertainment.com.au/images/pyro-performers-gold-coast-firework-dance-duo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.fluxentertainment.com.au/images/pyro-performers-gold-coast-firework-costume.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.fluxentertainment.com.au/images/pyro-performers-gold-coast-pyrotechnic-star-prop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.fluxentertainment.com.au/images/pyro-performers-gold-coast-firework-staff.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.fluxentertainment.com.au/images/pyro-performers-gold-coast-stage-production.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.fluxentertainment.com.au/images/pyro-performers-sydney-motorsport-park.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://www.fluxentertainment.com.au/fire-shows-acts</loc><lastmod>2026-09-25</lastmod></url>
+  <url><loc>https://www.fluxentertainment.com.au/angle-grinding-performers</loc><lastmod>2026-09-25</lastmod></url>
+  <url><loc>https://www.fluxentertainment.com.au/led-pixel-shows</loc><lastmod>2026-09-25</lastmod></url>
   <url><loc>https://www.fluxentertainment.com.au/whip-cracking</loc></url>
   <url><loc>https://www.fluxentertainment.com.au/customised-productions</loc></url>
 </urlset>
